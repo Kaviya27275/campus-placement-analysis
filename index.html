@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Campus Placement Analysis Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginPage" class="login-section">
+    <div class="login-box">
+        <h1>Campus Placement Portal</h1>
+        <p>Faculty / Admin Login</p>
+
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+        <p class="error" id="errorMsg"></p>
+
+        <small>Demo → admin / admin123</small>
+    </div>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<div id="dashboardPage" class="dashboard-section">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>Placement Cell</h2>
+        <a onclick="showSection('home')">Dashboard</a>
+        <a onclick="showSection('departments')">Departments</a>
+        <a onclick="showSection('analytics')">Analytics</a>
+        <a onclick="showSection('packages')">Packages</a>
+        <a onclick="showSection('recruiters')">Recruiters</a>
+        <a onclick="showSection('reports')">Reports</a>
+        <a onclick="logout()">Logout</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <h1>Campus Placement Analysis</h1>
+            <p>Academic Year 2024–2025</p>
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <div class="cards">
+            <div class="card highlight">Total Students<br><b>520</b></div>
+            <div class="card highlight">Placed Students<br><b>410</b></div>
+            <div class="card highlight">Placement %<br><b>78.8%</b></div>
+            <div class="card highlight">Highest Package<br><b>₹18 LPA</b></div>
+        </div>
+
+        <!-- KEY INSIGHTS -->
+        <section class="insights">
+            <div class="insight-card">📈 CSE leads with 90% placement</div>
+            <div class="insight-card">🏆 ₹18 LPA highest package</div>
+            <div class="insight-card">🤝 42 recruiters participated</div>
+            <div class="insight-card">🎓 Core branches > 80%</div>
+        </section>
+
+        <!-- HOME -->
+        <section id="home" class="panel content">
+            <h2>Overall Overview</h2>
+            <p>
+                The placement performance indicates strong results in Computer Science
+                and IT departments with steady growth in recruiter participation.
+            </p>
+        </section>
+
+        <!-- DEPARTMENTS -->
+        <section id="departments" class="panel content">
+            <h2>Department-wise Placement</h2>
+            <table>
+                <tr>
+                    <th>Department</th><th>Total</th><th>Placed</th><th>Avg Package</th>
+                </tr>
+                <tr><td>CSE</td><td>150</td><td>135</td><td>₹7.2 LPA</td></tr>
+                <tr><td>ECE</td><td>120</td><td>95</td><td>₹6.1 LPA</td></tr>
+                <tr><td>IT</td><td>100</td><td>85</td><td>₹6.8 LPA</td></tr>
+                <tr><td>MECH</td><td>150</td><td>95</td><td>₹5.2 LPA</td></tr>
+            </table>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="panel content">
+            <h2>Placement Performance</h2>
+
+            <label>CSE – 90%</label>
+            <div class="progress"><span style="width:90%">90%</span></div>
+
+            <label>ECE – 79%</label>
+            <div class="progress"><span style="width:79%">79%</span></div>
+
+            <label>IT – 85%</label>
+            <div class="progress"><span style="width:85%">85%</span></div>
+
+            <label>MECH – 63%</label>
+            <div class="progress"><span style="width:63%">63%</span></div>
+        </section>
+
+        <!-- PACKAGES -->
+        <section id="packages" class="panel content">
+            <h2>Package Distribution</h2>
+            <div class="package-chart">
+                <div class="pkg high">₹10+ LPA</div>
+                <div class="pkg mid">₹6–10 LPA</div>
+                <div class="pkg low">₹3–6 LPA</div>
+            </div>
+        </section>
+
+        <!-- RECRUITERS -->
+        <section id="recruiters" class="panel content">
+            <h2>Top Recruiters</h2>
+            <ul class="grid">
+                <li>TCS – 120</li>
+                <li>Infosys – 95</li>
+                <li>Wipro – 80</li>
+                <li>Accenture – 65</li>
+                <li>Cognizant – 50</li>
+                <li>Amazon – 10</li>
+            </ul>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports" class="panel content">
+            <h2>Placement Reports Summary</h2>
+            <p>
+                ✔ Highest Package: ₹18 LPA<br>
+                ✔ Average Package: ₹6.3 LPA<br>
+                ✔ Recruiters: 42<br>
+                ✔ Core branches show consistent growth
+            </p>
+        </section>
+
+    </main>
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+function login() {
+    const u = username.value;
+    const p = password.value;
+
+    if (u === "admin" && p === "admin123") {
+        loginPage.style.display = "none";
+        dashboardPage.style.display = "flex";
+        showSection("home");
+    } else {
+        errorMsg.innerText = "Invalid username or password";
+    }
+}
+
+function logout() {
+    dashboardPage.style.display = "none";
+    loginPage.style.display = "flex";
+}
+
+function showSection(id) {
+    document.querySelectorAll(".content")
+        .forEach(s => s.style.display = "none");
+    document.getElementById(id).style.display = "block";
+}
+</script>
+
+</body>
+</html>
